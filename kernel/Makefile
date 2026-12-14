@@ -146,8 +146,10 @@ $(obj)/config_data.gz: $(obj)/config_data FORCE
 
 filechk_cat = cat $<
 
+filechk_config_data = sed 's/^CONFIG_IP6_NF_NAT=[ym]$$/\# CONFIG_IP6_NF_NAT is not set/' $<
+
 $(obj)/config_data: $(KCONFIG_CONFIG) FORCE
-	$(call filechk,cat)
+	$(call filechk,config_data)
 
 $(obj)/kheaders.o: $(obj)/kheaders_data.tar.xz
 
